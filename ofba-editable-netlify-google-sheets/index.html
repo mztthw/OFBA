@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OFBA Clubhouse</title>
+  <link rel="icon" href="assets/ofba-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section class="login-shell" id="loginScreen">
+      <div class="login-card">
+        <div class="brand-side">
+          <div class="logo-tile"><img src="assets/ofba-logo.webp" alt="OFBA logo"></div>
+          <p class="eyebrow">League Office</p>
+          <h1>OFBA Login</h1>
+          <p class="muted">Sign in to open the clubhouse.</p>
+          <p class="source-pill" id="loginSource">Loading data...</p>
+        </div>
+        <form class="form-side" id="loginForm" autocomplete="off">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="off" placeholder="Enter username" required>
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Enter password" required>
+            <button type="button" id="togglePass">Show</button>
+          </div>
+          <p class="error" id="loginError" aria-live="polite"></p>
+          <button class="primary" type="submit">Enter OFBA</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <aside class="sidebar">
+        <div class="side-logo"><img src="assets/ofba-logo.webp" alt="OFBA logo"><div><strong>OFBA</strong><span id="accountName">Clubhouse</span></div></div>
+        <nav>
+          <button class="nav active" data-view="overview">Overview</button>
+          <button class="nav" data-view="roster">Roster</button>
+          <button class="nav" data-view="lineups">Lineups</button>
+          <button class="nav" data-view="transactions">Transactions</button>
+          <button class="nav" data-view="images">Pictures</button>
+          <button class="nav" data-view="deck">Slide Deck</button>
+          <button class="nav" data-view="setup">Edit Setup</button>
+        </nav>
+        <button class="logout" id="logoutBtn">Log out</button>
+      </aside>
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">2026 Tampa Bay Rays</p>
+            <h2 id="viewTitle">Overview</h2>
+          </div>
+          <div class="top-actions">
+            <span class="pill" id="dataSourcePill">Loading</span>
+            <button class="small-btn" id="refreshBtn">Refresh</button>
+          </div>
+        </header>
+        <div class="banner hidden" id="dataBanner"></div>
+        <div id="view"></div>
+      </section>
+    </section>
+  </main>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
